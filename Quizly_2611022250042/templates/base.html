@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}Quizly · Online Quiz Portal{% endblock %}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body class="{% if session.get('user_id') %}app-body{% else %}auth-body{% endif %}">
+{% if session.get('user_id') %}
+<div class="app-shell">
+  <aside class="sidebar">
+    <a class="brand" href="{{ url_for('dashboard') }}"><span class="brand-mark">Q</span><span>quizly<small>LEARNING PORTAL</small></span></a>
+    <div class="side-label">WORKSPACE</div>
+    {% if session.get('role') == 'student' %}
+      <a class="nav-link {% if request.endpoint == 'student_dashboard' %}active{% endif %}" href="{{ url_for('student_dashboard') }}"><span>▦</span> Overview</a>
+      <a class="nav-link" href="{{ url_for('student_dashboard') }}#quizzes"><span>▤</span> Available Quizzes</a>
+      <a class="nav-link" href="{{ url_for('student_dashboard') }}#results"><span>◷</span> My Results</a>
+    {% else %}
+      <a class="nav-link {% if request.endpoint == 'teacher_dashboard' %}active{% endif %}" href="{{ url_for('teacher_dashboard') }}"><span>▦</span> Overview</a>
+      <a class="nav-link" href="{{ url_for('teacher_dashboard') }}#quizzes"><span>▤</span> Manage Quizzes</a>
+      <a class="nav-link" href="{{ url_for('manage_quiz') }}"><span>＋</span> Create Quiz</a>
+      <a class="nav-link {% if request.endpoint == 'manage_students' %}active{% endif %}" href="{{ url_for('manage_students') }}"><span>♙</span> Manage Students</a>
+      <a class="nav-link" href="{{ url_for('teacher_dashboard') }}#results"><span>◷</span> Student Results</a>
+    {% endif %}
+    <div class="sidebar-bottom"><div class="user-mini"><div class="avatar">{{ (session.get('full_name') or session.get('username','U'))[0]|upper }}</div><div><strong>{{ session.get('full_name') or session.get('username') }}</strong><small>{% if session.get('role') == 'teacher' %}Instructor{% else %}Student{% endif %}</small></div></div>
+      <form method="post" action="{{ url_for('logout') }}"><button class="nav-link logout-button" type="submit"><span>↪</span> Logout</button></form>
+    </div>
+  </aside>
+  <main class="main-area">
+    <header class="topbar"><div><span class="eyebrow">ONLINE QUIZ PORTAL</span><strong>{% block top_title %}Workspace{% endblock %}</strong></div><div class="top-user"><span class="online-dot"></span>{{ session.get('full_name') or session.get('username') }}</div></header>
+    <section class="page-content">
+      {% with messages = get_flashed_messages(with_categories=true) %}{% if messages %}<div class="flash-stack">{% for category, message in messages %}<div class="flash {{ category }}">{{ message }}</div>{% endfor %}</div>{% endif %}{% endwith %}
+      {% if error_message %}<div class="empty-state"><div class="empty-icon">?</div><h1>Page not found</h1><p>{{ error_message }}</p><a class="button primary" href="{{ url_for('dashboard') }}">Return to dashboard</a></div>{% endif %}
+      {% block content %}{% endblock %}
+    </section>
+  </main>
+</div>
+{% else %}
+  {% with messages = get_flashed_messages(with_categories=true) %}{% if messages %}<div class="auth-flashes">{% for category, message in messages %}<div class="flash {{ category }}">{{ message }}</div>{% endfor %}</div>{% endif %}{% endwith %}
+  {% block auth_content %}{% endblock %}
+{% endif %}
+</body>
+</html>

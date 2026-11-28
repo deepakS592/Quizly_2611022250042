@@ -1,0 +1,20 @@
+{% extends 'base.html' %}{% block title %}Student Management · Quizly{% endblock %}{% block top_title %}Student Management{% endblock %}
+{% block content %}
+<div class="page-heading"><div><span class="eyebrow">ENROLLMENT</span><h1>Student Management</h1><p>Manage student enrollment and account access.</p></div><span class="count-pill">{{ students|length }} registered students</span></div>
+<div class="student-admin-grid">
+  <section class="panel student-form-panel"><div class="section-heading"><div><span class="eyebrow">NEW ENROLLMENT</span><h2>Add New Student</h2></div><div class="stat-icon teal">♙</div></div>
+    <form method="post" action="{{ url_for('manage_students') }}" class="form-stack">
+      <label for="full_name">Full name</label><input id="full_name" name="full_name" value="{{ form_full_name }}" maxlength="100" autocomplete="name" required placeholder="e.g. Neha Iyer">
+      <label for="username">Username</label><input id="username" name="username" value="{{ form_username }}" minlength="3" maxlength="32" autocomplete="off" required placeholder="e.g. neha.iyer">
+      <small class="field-hint">Usernames are saved in lowercase. Use letters, numbers, dots, underscores, or hyphens.</small>
+      <label for="password">Initial password</label><input id="password" name="password" type="password" minlength="8" autocomplete="new-password" required placeholder="At least 8 characters">
+      <small class="field-hint">The password is securely hashed before storage.</small>
+      <button class="button primary full" type="submit">Create Student Account <span>→</span></button>
+    </form>
+  </section>
+  <aside class="panel enrollment-note"><span class="eyebrow">ACCOUNT ACCESS</span><h2>Instructor-managed enrollment</h2><p>New accounts are created with the student role and can sign in as soon as they are added.</p><div class="note-row"><span class="note-check">✓</span><span>Students can access published quizzes</span></div><div class="note-row"><span class="note-check">✓</span><span>Each student has a separate attempt history</span></div><div class="note-row"><span class="note-check">✓</span><span>Student accounts cannot open instructor tools</span></div></aside>
+</div>
+<section class="panel student-directory"><div class="section-heading"><div><span class="eyebrow">STUDENT DIRECTORY</span><h2>Registered Students</h2></div><span class="count-pill">{{ students|length }} total</span></div>
+{% if students %}<div class="table-wrap"><table><thead><tr><th>FULL NAME</th><th>USERNAME</th><th>ROLE</th></tr></thead><tbody>{% for student in students %}<tr><td><div class="directory-person"><span class="avatar light-avatar">{{ (student.full_name or student.username)[0]|upper }}</span><strong>{{ student.full_name or student.username }}</strong></div></td><td>{{ student.username }}</td><td><span class="badge blue">Student</span></td></tr>{% endfor %}</tbody></table></div>{% else %}<div class="empty-inline compact"><strong>No student accounts yet</strong><p>Create a student account using the form above.</p></div>{% endif %}
+</section>
+{% endblock %}
