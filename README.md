@@ -26,6 +26,42 @@ Quizly provides separate workflows for instructors and students. Instructors can
 | CSS | User interface |
 | Werkzeug | Password hashing |
 
+---
+
+## 📸 Project Screenshots
+
+### 1. Login Page
+<p align="center">
+  <img src="quizly-login.png" width="85%" alt="Quizly Login Page">
+</p>
+
+### 2. Instructor Dashboard
+<p align="center">
+  <img src="quizly-instructor-dashboard.png" width="85%" alt="Instructor Dashboard">
+</p>
+
+### 3. Student Dashboard
+<p align="center">
+  <img src="quizly-student-dashboard.png" width="85%" alt="Student Dashboard">
+</p>
+
+### 4. Quiz Attempt
+<p align="center">
+  <img src="quizly-quiz-attempt.png" width="85%" alt="Quiz Attempt Interface">
+</p>
+
+### 5. Quiz Results
+<p align="center">
+  <img src="quizly-quiz-result.png" width="85%" alt="Quiz Result">
+</p>
+
+### 6. Instructor Results
+<p align="center">
+  <img src="quizly-instructor-results.png" width="85%" alt="Instructor Results Dashboard">
+</p>
+
+---
+
 ## Project Structure
 
 The application source code is maintained inside the following directory:
